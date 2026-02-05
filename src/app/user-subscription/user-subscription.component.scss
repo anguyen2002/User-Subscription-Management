@@ -1,0 +1,26 @@
+.container {
+  display: flex;
+  gap: 2rem;
+}
+
+.users, .subscriptions {
+  width: 50%;
+}
+
+li {
+  cursor: pointer;
+  padding: 6px;
+}
+
+.selected {
+  background-color: #eef;
+  font-weight: bold;
+}
+
+.active {
+  color: green;
+}
+
+.suspended {
+  color: red;
+}

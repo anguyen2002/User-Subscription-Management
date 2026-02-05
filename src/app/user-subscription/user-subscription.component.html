@@ -1,0 +1,46 @@
+
+<div class="container">
+  <!-- USERS -->
+  <div class="users">
+    <h3>Users</h3>
+
+    @if (users$ | async; as users) {
+      <ul>
+        @for (user of users; track user.id) {
+          <li
+            (click)="selectUser(user)"
+            [class.selected]="user.id === selectedUser?.id"
+          >
+            {{ user.name }} ({{ user.role }})
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  <!-- SUBSCRIPTIONS -->
+  <div class="subscriptions">
+    @if (selectedUser) {
+      <h3>Subscriptions for {{ selectedUser.name }}</h3>
+    } @else {
+      <p>Select a user to view subscriptions</p>
+    }
+
+    @if (subscriptions$ | async; as subs) {
+      <ul>
+        @for (s of subs; track s.id) {
+          <li>
+            Plan: <strong>{{ s.plan }}</strong> —
+            Status:
+            <span
+              [class.active]="s.status === 'ACTIVE'"
+              [class.suspended]="s.status === 'SUSPENDED'"
+            >
+              {{ s.status }}
+            </span>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</div>
