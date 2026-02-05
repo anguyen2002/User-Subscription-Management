@@ -1,0 +1,8 @@
+# Node / Angular
+node_modules/
+dist/
+.angular/
+.env
+
+# Logs
+npm-debug.log*
